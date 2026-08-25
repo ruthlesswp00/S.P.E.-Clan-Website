@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.P.E — Sovereign Of Praetorian Exile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0c10;
+            color: #c5c6c7;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(11, 12, 16, 0.95);
+            border-bottom: 2px solid #66fcf1;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #66fcf1;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #66fcf1;
+        }
+
+        nav a {
+            color: #c5c6c7;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: 0.3s;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: #66fcf1;
+            text-shadow: 0 0 10px #66fcf1;
+        }
+
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(11, 12, 16, 0.85), rgba(11, 12, 16, 0.98)), 
+                        url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1920') center/cover;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #fff;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px #66fcf1;
+        }
+
+        .hero h2 {
+            font-size: 1.4rem;
+            color: #45a29e;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            color: #66fcf1;
+            border: 2px solid #66fcf1;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            box-shadow: 0 0 15px rgba(102, 252, 241, 0.2);
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #66fcf1;
+            color: #0b0c10;
+            box-shadow: 0 0 30px rgba(102, 252, 241, 0.8);
+        }
+
+        .section {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 40px;
+            letter-spacing: 4px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #66fcf1;
+            margin: 10px auto 0;
+            box-shadow: 0 0 10px #66fcf1;
+        }
+
+        /* Hakkımızda Özel Stilleri */
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            font-size: 1.05rem;
+            color: #d1d5db;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .motto-box {
+            background: #1f2833;
+            border-left: 4px solid #66fcf1;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 600px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #fff;
+        }
+
+        /* Ne Yapıyoruz Grid Stilleri */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: #1f2833;
+            border: 1px solid #45a29e;
+            padding: 25px;
+            border-radius: 6px;
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #66fcf1;
+            box-shadow: 0 0 15px rgba(102, 252, 241, 0.2);
+        }
+
+        .feature-card h3 {
+            color: #66fcf1;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #c5c6c7;
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            text-align: left;
+        }
+
+        .role-category {
+            background: #1f2833;
+            border: 1px solid #45a29e;
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .role-category h3 {
+            color: #66fcf1;
+            border-bottom: 1px solid #45a29e;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+        }
+
+        .role-category ol {
+            padding-left: 20px;
+        }
+
+        .role-category li {
+            margin-bottom: 8px;
+            color: #c5c6c7;
+            font-size: 0.95rem;
+        }
+
+        .role-category li span {
+            color: #8892b0;
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #1f2833;
+            background: #0b0c10;
+            font-size: 0.85rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">S.P.E</div>
+        <nav>
+            <a href="#about">HAKKIMIZDA</a>
+            <a href="#what-we-do">NE YAPIYORUZ?</a>
+            <a href="#roles">ROLLER & HİYERARŞİ</a>
+            <a href="#join">KATIL</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>S.P.E</h1>
+        <h2>SOVEREIGN OF PRAETORIAN EXILE</h2>
+        <p>Sürgün edilmiş muhafızların mutlak hükümdarlığı. Arenanın en elit kılıç ustaları tahtı almaya geldi.</p>
+        <a href="https://discord.gg/m9VWRp6jw" target="_blank" class="btn">DISCORD'A KATIL</a>
+    </section>
+
+    <!-- HAKKIMIZDA BÖLÜMÜ -->
+    <section class="section" id="about">
+        <h2 class="section-title">♛・𝐒.𝐏.𝐄. 𝐇𝐀𝐊𝐊𝐈𝐍𝐃𝐀</h2>
+        <div class="about-text">
+            <p><strong>S.P.E. (Sovereign Of Praetorian Exile)</strong>, <strong>Saber Showdown</strong> odaklı; savaş, topluluk, sadakat, gelişim ve rekabet üzerine kurulmuş <strong>kraliyet temalı bir klandır.</strong></p>
+            <br>
+            <p>Amacımız; üyelerin kendilerini geliştirebildiği, düzenli eğitimlere katılabildiği, birlikte savaşabildiği, düellolarda ve Clan War'larda kendini gösterebildiği, aktif ve düzenli bir topluluk oluşturmaktır.</p>
+            <br>
+            <p>S.P.E., kraliyet kimliğini rekabetçi ve organize bir klan sistemiyle birleştirir. Klan içerisinde kendine özgü bir hiyerarşi, rütbe sistemi, gelenekler, törenler, askerî yapı ve Praetorian düzeni bulunur.</p>
+            <br>
+            <p>İster rekabetçi dövüşlerle ilgilen, ister Saber Showdown yeteneklerini geliştirmek iste, ister savaşlara katıl, ister Praetorian Order içerisinde yüksel; S.P.E. içerisinde herkesin kendini gösterebileceği bir alan vardır.</p>
+        </div>
+    </section>
+
+    <!-- NE YAPIYORUZ BÖLÜMÜ -->
+    <section class="section" id="what-we-do" style="background: #11141a;">
+        <h2 class="section-title">⚔・𝐍𝐄 𝐘𝐀𝐏𝐈𝐘𝐎𝐑𝐔𝐙?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Eğitim</h3>
+                <p>Düzenli antrenmanlar, pratikler ve deneyimli oyuncularla kendini geliştir.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Rekabet</h3>
+                <p>Düellolara, challenge'lara, turnuvalara ve rekabetçi etkinliklere katıl.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Savaş</h3>
+                <p>Clan War'larda ve organize savaşlarda S.P.E.'yi temsil et.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Yüksel</h3>
+                <p>Aktiflik, sadakat, yetenek ve katkı göstererek daha yüksek rütbelere ulaş.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Topluluğu Geliştir</h3>
+                <p>S.P.E.'nin geleceğine, geleneklerine ve topluluk yapısına katkıda bulun.</p>
+            </div>
+        </div>
+
+        <div class="about-text" style="margin-top: 40px;">
+            <p>S.P.E., hem deneyimli savaşçılara hem de öğrenmeye ve gelişmeye istekli oyunculara açıktır. Yetenek önemlidir; ancak <strong>aktiflik, saygı, sadakat, takım çalışması ve gelişme isteği</strong> de en az yetenek kadar değerlidir.</p>
+            <p>Hedefimiz yalnızca güçlü oyunculara sahip olmak değil; aynı zamanda düzenli, saygı duyulan ve güçlü bir topluluk oluşturmaktır.</p>
+        </div>
+
+        <div class="motto-box">
+            <p>Tek Taç.</p>
+            <p>Tek Düzen.</p>
+            <p>Tek Sürgün.</p>
+            <strong style="color: #66fcf1; display: block; margin-top: 10px;">S.P.E. — Sovereign Of Praetorian Exile</strong>
+        </div>
+    </section>
+
+    <!-- ROLLER BÖLÜMÜ -->
+    <section class="section" id="roles">
+        <h2 class="section-title">SPECIAL CROWN ROLES</h2>
+        <div class="roles-grid">
+
+            <!-- Category 1 -->
+            <div class="role-category" style="border-color: #ffd700;">
+                <h3 style="color: #ffd700;">THE ROYAL FAMILY</h3>
+                <ol>
+                    <li>The King</li>
+                    <li>The Queen</li>
+                    <li>The Crown Prince</li>
+                    <li>The Crown Princess</li>
+                </ol>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="role-category" style="border-color: #ff4d4d;">
+                <h3 style="color: #ff4d4d;">THE CROWN'S INNER CIRCLE</h3>
+                <ol start="5">
+                    <li>The Lord Regent <span>— Kral yokken krallığı yönetir.</span></li>
+                    <li>The King's Hand <span>— Kralın en yakın siyasi yardımcısı ve sağ kolu.</span></li>
+                    <li>The King's Sword <span>— Kralın kişisel savaşçısı; kralın iradesini temsil eder.</span></li>
+                    <li>The King's Shield <span>— Kralın güvenliğinden sorumlu en yüksek koruyucu.</span></li>
+                    <li>The King's Voice <span>— Kral adına konuşma ve emirlerini duyurma yetkilisi.</span></li>
+                    <li>The Royal Chancellor <span>— Kraliyet yönetimi ve bürokrasisinin başı.</span></li>
+                    <li>The Lord Chamberlain <span>— Saray ve kraliyet protokolünden sorumlu.</span></li>
+                    <li>The Lord Marshal <span>— Kraliyet ordusunun en yüksek komutanı.</span></li>
+                    <li>The Royal Advisor <span>— Kralın özel danışmanı.</span></li>
+                </ol>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="role-category" style="border-color: #a855f7;">
+                <h3 style="color: #a855f7;">HIGH NOBILITY</h3>
+                <ol start="14">
+                    <li>Grand Duke / Grand Duchess</li>
+                    <li>Duke / Duchess</li>
+                    <li>Marquess / Marchioness</li>
+                    <li>Earl / Countess</li>
+                    <li>Viscount / Viscountess</li>
+                    <li>Baron / Baroness</li>
+                </ol>
+            </div>
+
+            <!-- Category 4 -->
+            <div class="role-category">
+                <h3>KNIGHTHOOD</h3>
+                <ol start="20">
+                    <li>Lord Commander</li>
+                    <li>Knight Commander</li>
+                    <li>Royal Knight</li>
+                    <li>Knight</li>
+                    <li>Squire</li>
+                </ol>
+            </div>
+
+            <!-- Category 5 -->
+            <div class="role-category" style="border-color: #66fcf1;">
+                <h3 style="color: #66fcf1;">PRAETORIAN GUARD</h3>
+                <ol start="25">
+                    <li>Captain of the Praetorian Guard</li>
+                    <li>Praetorian Guard</li>
+                    <li>Royal Sentinel</li>
+                    <li>Guard Recruit</li>
+                </ol>
+            </div>
+
+            <!-- Category 6 & 7 -->
+            <div class="role-category">
+                <h3>ROYAL SUBJECTS & NEW MEMBERS</h3>
+                <ol start="29">
+                    <li>Lord / Lady</li>
+                    <li>Courtier</li>
+                    <li>Royal Citizen</li>
+                    <li>Commoner</li>
+                    <li>Peasant</li>
+                    <li>Royal Applicant</li>
+                    <li>Outsider</li>
+                </ol>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- KATIL BÖLÜMÜ -->
+    <section class="section" id="join" style="background: #1f2833;">
+        <h2 class="section-title">TAHTA GİDEN YOLA KATIL</h2>
+        <p style="margin-bottom: 30px;">Sen de ışın kılıcını kuşanıp S.P.E bayrağı altında savaşmak istiyor musun?</p>
+        <a href="https://discord.gg/m9VWRp6jw" target="_blank" class="btn">DISCORD SUNUCUMUZ</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 S.P.E Clan — Sovereign Of Praetorian Exile. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
